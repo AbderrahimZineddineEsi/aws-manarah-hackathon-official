@@ -1,61 +1,58 @@
 # Dar Al-Oud, Always Open — AWS Cloud Migration
 
-**Team SAM** (Zineddine, Mazen, Shady, Yaseen) · Manara Cloud Computing Hackathon (Al-Madinah)
+**Team SAM** (Zineddine, Mazen, Shady, Yaseen) · **Manara Cloud Computing Hackathon (Al-Madinah)**
 
-Cloud migration design, pricing analysis, GenAI tooling, and live AWS deployment migrating the **Dar Al-Oud** (`دار العود`) Flask + MySQL store from a single back-office PC to AWS without modifying a single line of the starter store's application code.
+Migrating **Dar Al-Oud** (`دار العود`) — a Madinah family oud, perfume, and dates shop serving pilgrims worldwide — from a single back-office PC to a resilient, secure, auto-scaling AWS architecture **without changing a single line of the starter store's application code**.
 
-- **Official Public Juries Repository:** [`https://github.com/AbderrahimZineddineEsi/aws-manarah-hackathon-official`](https://github.com/AbderrahimZineddineEsi/aws-manarah-hackathon-official)
-- **Live Store (Sandbox `us-east-1`):** [`https://d3tpjv12mjgmtd.cloudfront.net`](https://d3tpjv12mjgmtd.cloudfront.net) (see [`/product/16`](https://d3tpjv12mjgmtd.cloudfront.net/product/16) for all **8 languages** live)
-- **AWS UAE Pricing Calculator Estimate:** [`https://calculator.aws/#/estimate?id=c08faf90976b8645a6999c510fe9a1a96d0c1f35`](https://calculator.aws/#/estimate?id=c08faf90976b8645a6999c510fe9a1a96d0c1f35)
-
----
-
-## Phase 2 Judging Deliverables
-
-| Deliverable | Path |
-|---|---|
-| **5-Slide Final Pitch Deck (PDF)** | [Dar-Al-Oud_Always-Open_Phase2_deck.pdf](deliverables/phase-2/Dar-Al-Oud_Always-Open_Phase2_deck.pdf) |
-| **6-Minute Live Demo & Q&A Scripts (EN / AR)** | [demo-script-6min.md](deliverables/phase-2/demo-script-6min.md) · [demo-script-6min-ar.md](deliverables/phase-2/demo-script-6min-ar.md) |
-| **Live Verification & Scenarios (44 Screenshots)** | [live-verification-and-scenarios.md](deliverables/phase-2/live-verification-and-scenarios.md) |
-| **Architecture Diagram (PNG / PDF / Draw.io)** | [architecture.png](deliverables/phase-2/architecture.png) · [architecture.pdf](deliverables/phase-2/architecture.pdf) · [architecture.drawio](docs/architecture.drawio) |
-| **Architecture Decision Record (PDF / MD)** | [decision-record.pdf](deliverables/phase-2/decision-record.pdf) · [decision-record.md](docs/decision-record.md) |
-| **Jury Q&A Flashcards (EN / AR)** | [jury-qa.md](docs/jury-qa.md) · [jury-qa-ar.md](docs/jury-qa-ar.md) |
-| **DR, Cutover & Cleanup Runbook** | [dr-runbook.md](docs/dr-runbook.md) |
-| **Pricing Estimate Notes (UAE + Frankfurt DR)** | [stage1-artifact-notes.md](pricing/stage1-artifact-notes.md) |
+| Live Link | Purpose |
+| :--- | :--- |
+| **Live Migrated Store (HTTPS)** | **<https://d3tpjv12mjgmtd.cloudfront.net>** |
+| **Live 8-Language GenAI Product Page** | **<https://d3tpjv12mjgmtd.cloudfront.net/product/16>** |
+| **AWS Pricing Calculator (UAE + Frankfurt DR)** | **<https://calculator.aws/#/estimate?id=c08faf90976b8645a6999c510fe9a1a96d0c1f35>** |
+| **Google PageSpeed Report (Mobile Slow 4G)** | **[100/100 Performance · 1.0 s LCP](https://pagespeed.web.dev/analysis/https-d3tpjv12mjgmtd-cloudfront-net/wy4fof14q8fvw2n3o9h6v5?form_factor=mobile)** |
 
 ---
 
-## Repository Structure
+## Official Phase 2 Deliverables (6/6 Complete + Live Verification Dossier)
+
+Everything required by the judging rubric is organized below for 1-click review:
+
+| # | Official Deliverable | Recommended File(s) for Juries | Highlights |
+| :---: | :--- | :--- | :--- |
+| **1** | **Live Migrated Store** | **[https://d3tpjv12mjgmtd.cloudfront.net](https://d3tpjv12mjgmtd.cloudfront.net)** | All 30 products + existing orders live over CloudFront HTTPS; **0 lines changed** in `dar-al-oud-store/` |
+| **2** | **5-Slide Presentation Deck (for Abu Khalid)** | **[Dar-Al-Oud_Always-Open_Phase2_deck.pdf](deliverables/phase-2/Dar-Al-Oud_Always-Open_Phase2_deck.pdf)** | Business-first owner pitch with red-annotated live proofs (`100/100`, `0` lost orders, `53,137 req`), Start-Then-Commit savings, 4-Region scorecard, GenAI & PDPL |
+| **3** | **Architecture Diagram** | **[architecture.drawio](docs/architecture.drawio)** · **[architecture.png](deliverables/phase-2/architecture.png)** · **[architecture.pdf](deliverables/phase-2/architecture.pdf)** | Production UAE (`me-central-1`) + Frankfurt DR (`eu-central-1`) + sandbox-verified architecture |
+| **4** | **Architecture Decision Record (+ 16 Live Evidences)** | **[decision-record.pdf](deliverables/phase-2/decision-record.pdf)** *(8-page PDF)* · **[decision-record.md](docs/decision-record.md)** | All **22 AWS decisions** (chosen vs. rejected + exact costs) reinforced with **16 tightly cropped, red-annotated live AWS screenshots (`E1–E16`)** |
+| **5** | **Business Case & Pricing Analysis** | **[business-case.pdf](deliverables/phase-2/business-case.pdf)** *(4-page PDF)* · **[UAE Calculator ↗](https://calculator.aws/#/estimate?id=c08faf90976b8645a6999c510fe9a1a96d0c1f35)** · **[My Estimate(2).csv](pricing/My%20Estimate%282%29.csv)** | Today (`7,980 SAR/yr`) vs. AWS On-Demand (`4,763–5,363`) & 1-Yr Plan (`4,296–4,896`), **4-Region comparison**, **Start-Then-Commit** 1–12 mo sensitivity model, worst-case cap & live RAM/budget proofs |
+| **6** | **Deployment Scripts & Configuration** | **[deploy/](deploy/)** · **[dar-al-oud-store/](dar-al-oud-store/)** | Elastic Beanstalk `Procfile` (`web`, `notifier`, `adviser`), `.ebextensions/`, pinned `requirements.txt`, `init_db.py`, `translate_products.py`, `load_test.py`, S3→Lambda `photo_refresh.py` — **zero secrets in code** |
+| **+** | **Live Verification & Scenarios Dossier** *(Bonus Proof)* | **[live-verification-and-scenarios.pdf](deliverables/phase-2/live-verification-and-scenarios.pdf)** *(6-page PDF)* · **[live-verification-and-scenarios.md](deliverables/phase-2/live-verification-and-scenarios.md)** | Clickable **10-scenario overview (`S1–S10`)** documenting every live failover, load test, security audit, PDPL block, and GenAI/Guardrail run with annotated screenshots |
+
+> **Planned Production vs. Live Hackathon Sandbox:** Our architecture diagram and business case target the recommended production deployment in **Middle East (UAE, `me-central-1`)** with **Frankfurt (`eu-central-1`)** cross-Region DR (`t4g.micro`, `db.t4g.micro`, **Claude Opus 5.5** with Nova Pro Plan B). The live hackathon build runs the exact same architecture in the organizer-assigned Region **US East (N. Virginia, `us-east-1`)** using documented sandbox fallbacks (`t3.micro`, `db.t3.micro`, **Amazon Nova Pro** + Bedrock Guardrail `v3`).
+
+---
+
+## Verified Live Benchmarks (Captured Dec 7–9, 2026)
+
+| Verification Area | Proven Live Result | Proof |
+| :--- | :--- | :--- |
+| **Global Mobile Performance** | **100/100 Performance & Best Practices** · **1.0 s Mobile Slow-4G LCP** (`0.3 s` Desktop) · `0 ms` TBT · `0` CLS (`< 2.5 s` target proven) | [Live PageSpeed ↗](https://pagespeed.web.dev/analysis/https-d3tpjv12mjgmtd-cloudfront-net/wy4fof14q8fvw2n3o9h6v5?form_factor=mobile) · `S3` |
+| **Live Stop-a-Server Failover** | `~22 s` ALB drain (`19 s` Run 2) · **83/83 consecutive HTTP 200** on surviving AZ · **Order `#69` (`SAR 450`) placed mid-outage** · **0 lost orders** · `2 min 27 s` full 2-server recovery | [Verification Dossier](deliverables/phase-2/live-verification-and-scenarios.md#s1-stop-a-server-failover--self-healing-playback) · `S1` |
+| **Ramadan Peak Auto Scaling** | **`53,137` HTTP 200 requests in `285.5 s` · `0` errors (`0.00%`)** · `186.1 req/s` · CPU `93.41% → 0.81%` · auto-scaled **`2 → 3 → 2`** across 3 AZs in **`7 min 33 s`** | [Verification Dossier](deliverables/phase-2/live-verification-and-scenarios.md#s2-ramadan-peak-auto-scaling-load-test-2--3--2) · `S2` |
+| **Zero-SSH & Origin Lock** | Direct ALB HTTP times out (CloudFront prefix list `pl-3b927c52` + `X-Origin-Verify` `403` rule); strict 3-tier SG chain (`alb-sg → app-sg → db-sg`); **zero `0.0.0.0/0`**, **zero port 22**, **6 SSM `SecureString`s**, least-privilege IAM | `S4`, `S8`, `S9` |
+| **Right-Sizing & Saudi PDPL** | Live `free -m`: **`465 / 916 MiB`** used (`303 MiB` available, `0` swap → rules out `t4g.nano`). MySQL `adviser` reads `70`-row de-identified view and hits **MySQL Error `1142`** on raw `orders` | `S7` |
+| **GenAI & Responsible AI** | **210 descriptions** live across **8 languages** on `/product/16` (`0` placeholders, `0` edits to `app.py`) + real 5-action Arabic weekly adviser email (`15%` cap) + Bedrock Guardrail `v3` (**3/3 adversarial probes blocked**) | `S5`, `S6` |
+| **Cost & Budget Guardrails** | **`33–40%` cheaper** On-Demand (`4,763–5,363 SAR/yr`), **`39–46%` cheaper** on 1-Yr Plan (`4,296–4,896 SAR/yr`) vs. `7,980 SAR/yr` today; **`$128.12/mo`** worst-case cap (`68%` under `$400/mo`); live `$30` sandbox budget at **`$0.00`** | [Business Case PDF](deliverables/phase-2/business-case.pdf) · `S10` |
+
+---
+
+## Supporting Documentation & Repository Map
 
 | Path | Contents |
-|---|---|
-| `deliverables/phase-2/` | Final Phase 2 deck PDF + HTML source, 6-minute EN/AR live demo scripts, 44-screenshot verification log, architecture PNG/PDF, and decision record PDF |
-| `dar-al-oud-store/` | Starter Flask + MySQL store (untouched application code, schema, data loader, and 30 product photos) |
-| `deploy/` | Live Elastic Beanstalk deployment bundle scripts, `Procfile` (`web`, `notifier`, `adviser`), pinned `requirements.txt`, `.ebextensions/`, `init_db.py`, `translate_products.py`, `load_test.py`, and S3-triggered `lambda/photo_refresh.py` |
-| `docs/` | Authoritative architecture & prep docs: [decisions.md](docs/decisions.md), [decision-record.md](docs/decision-record.md), [jury-qa.md](docs/jury-qa.md), [jury-qa-ar.md](docs/jury-qa-ar.md), [dr-runbook.md](docs/dr-runbook.md), [deployment-guide.md](docs/deployment-guide.md), [architecture.drawio](docs/architecture.drawio), [genai-adviser.md](docs/genai-adviser.md), [requirements-tiers.md](docs/requirements-tiers.md), [scaling-explainer.md](docs/scaling-explainer.md) |
-| `genai/` | Weekly AI sales adviser system prompt, JSON output schema, offline input builder, and sample dataset output |
-| `pricing/` | AWS Pricing Calculator exports (CSV/JSON), [stage1-artifact-notes.md](pricing/stage1-artifact-notes.md), and regional cost comparisons (UAE `me-central-1`, Bahrain, US East, Frankfurt DR) |
-| `deliverables/phase-1/` | Submitted Phase 1 slide deck PDF, slide HTML/CSS source, video script, and sources/calculations audit |
-
----
-
-## Architecture Summary (Phase 2 Live)
-
-- **Entry, HTTPS & Media:** Amazon CloudFront (`*.cloudfront.net`) routing `/images/*` to a private Amazon S3 bucket via OAC (with an S3-triggered Lambda for automatic cache invalidation) and dynamic pages (caching disabled) to a locked Application Load Balancer protected by CloudFront's managed prefix list, an `X-Origin-Verify` secret header, and a default `403` rule.
-- **Application Tier:** AWS Elastic Beanstalk (Python 3.12 AL2023, `v3.1`, 3 `Procfile` processes: `web` with 5 Gunicorn workers, `notifier`, `adviser`) on `t4g.micro` in production (`t3.micro` in sandbox), Auto Scaling min 2 / max 5 across 3 AZs in public subnets (`0` NAT Gateways).
-- **Database Tier:** Amazon RDS for MySQL `8.4.11` (`db.t4g.micro` production / `db.t3.micro` sandbox, Multi-AZ) in private subnets, encrypted, reachable only from app servers on port 3306, 35-day automated backups, 3 least-privilege MySQL users (`store`, `notifier`, `adviser`), and a PII-free `adviser_orders` view.
-- **Security & Operations:** Parameter Store (`SecureString`) for secrets, Systems Manager Session Manager (no SSH / no port 22), least-privilege IAM roles, 5 CloudWatch alarms (including CloudFront `5xxErrorRate >= 75%` for 10 min) + RDS Event Subscription + 4 role-separated SNS topics, and AWS Budgets.
-- **GenAI & Responsible AI (Amazon Bedrock):** Weekly Arabic AI sales adviser (`adviser.py`, real starter-data email delivered via SNS) and 7-language product descriptions (`translate_products.py`, **210 descriptions** = **8 languages live** with zero edits to `app.py`), protected by managed **Bedrock Guardrails `v3`** (`dar-al-oud-guardrail`), deterministic Python validation, and human-in-the-loop review (`Amazon Nova Pro` in sandbox; Claude Opus 5.5 or Nova Pro in UAE production).
-- **Disaster Recovery & Production Cost:** Production targets UAE (`me-central-1`) with S3 Cross-Region Replication and RDS automated backup replication to Frankfurt (`eu-central-1`, 4-hour rebuild target) at **`$106–$119/mo`** (**`4,763–5,363 SAR/yr`** including Khalid's 1–2 h/mo — `33–40%` below today's `7,980 SAR/yr` PC cost and `>70%` under the `$400/mo` cap), with a roadmap to the AWS Saudi Arabia Region once live.
-
----
-
-## Verified Live Benchmarks
-
-- **PageSpeed Insights (`< 2.5 s` target proven):**
-  - Desktop: **`100/100`** (`LCP 0.3 s`), Best Practices `100/100`.
-  - Mobile Slow 4G: **`100/100`** (**`LCP 1.0 s`**, `FCP 0.9 s`, `TBT 0 ms`, `CLS 0`), Best Practices `100/100` ([live report](https://pagespeed.web.dev/analysis/https-d3tpjv12mjgmtd-cloudfront-net/wy4fof14q8fvw2n3o9h6v5?form_factor=mobile)).
-- **Auto Scaling Load Test (`2 → 3 → 2`):** **`53,137` requests in `285.5 s`** (`186.1 req/s`, **`0` errors = `0.00%`**), CPU `0.79% → 93.41%`, full `2 → 3 → 2` cycle in **`7 min 33 s`**.
-- **Stop-a-Server Failure Test (`0` lost orders proven):** Run 2 achieved `19 s` ALB drain and `76 s` (`1 min 16 s`) EC2 replacement; Run 3 (documented in [live-verification-and-scenarios.md](deliverables/phase-2/live-verification-and-scenarios.md)) achieved `~22 s` ALB drain, **`83/83` consecutive `HTTP 200`** on the surviving server, **Order `#69` (`SAR 450`)** placed while the server was down (`0` lost orders, cart intact), and full 2-server recovery in **`2 min 27 s`**.
-- **Live Server RAM (`t3.micro`):** Web-only baseline `394 / 916 MiB`; with all 3 `Procfile` processes (`web` + `notifier` + `adviser`) running: **`465 / 916 MiB` used** (`303 MiB` available, `0` swap) — empirically proving a `512 MiB` `t4g.nano` would OOM-kill.
-- **MySQL Hard PII Isolation:** `adviser` user reads `adviser_orders` cleanly and receives MySQL error **`1142: SELECT command denied to user 'adviser' for table 'orders'`**.
+| :--- | :--- |
+| **[deliverables/phase-2/](deliverables/phase-2/)** | Final PDFs & HTML deliverables: 5-slide deck, 4-page Business Case, 8-page Decision Record + Evidences, 6-page Live Verification Dossier, Architecture diagram (`PNG`/`PDF`), and 16 annotated `evidence-assets/` |
+| **[deploy/](deploy/)** | Production-ready deployment configuration (`Procfile`, `.ebextensions/`, pinned `requirements.txt`, `build_bundle.sh`, `init_db.py`, `notifier.py`, `adviser.py`, `translate_products.py`, `load_test.py`, `lambda/photo_refresh.py`) |
+| **[dar-al-oud-store/](dar-al-oud-store/)** | Untouched starter Flask + MySQL application, SQL schema, loader, and 30 product photos |
+| **[docs/](docs/)** | Deep-dive engineering docs: [decision-record.md](docs/decision-record.md), [decisions.md](docs/decisions.md), [dr-runbook.md](docs/dr-runbook.md) (15-min cutover + 4-hr Frankfurt DR), [deployment-guide.md](docs/deployment-guide.md), [architecture.drawio](docs/architecture.drawio), [genai-adviser.md](docs/genai-adviser.md) |
+| **[pricing/](pricing/)** | AWS Pricing Calculator exports (`My Estimate(2).csv`, regional comparisons, and [stage1-artifact-notes.md](pricing/stage1-artifact-notes.md)) |
+| **[genai/](genai/)** | Weekly Arabic AI sales adviser system prompt, strict JSON output schema, and sample input builder |
+| **[deliverables/phase-1/](deliverables/phase-1/)** | Submitted Phase 1 design deck, video script, and calculations archive |
